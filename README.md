@@ -12,6 +12,6 @@ All sites and terminal commands are fictional. The game uses vanilla HTML, CSS, 
 
 ## Size and authorship
 
-The uncompressed game is **32,934 bytes**. The complete checked-in package is **34018 bytes** uncompressed, excluding Git metadata.
+The uncompressed game is **32,934 bytes**. The complete checked-in package is **34017 bytes** uncompressed, excluding Git metadata.
 
 OpenAI Codex assisted with the game design, narrative, implementation, testing, and submission materials.
