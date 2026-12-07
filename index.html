@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>DEAD INTERNET — Relay 08</title>
+<style>
+*{box-sizing:border-box} :root{font-family:Tahoma,Arial,sans-serif;color:#ece8df;background:#13181c;color-scheme:dark} body{margin:0} button,input{font:inherit} button{cursor:pointer} button:disabled{cursor:default;opacity:.45} a{color:inherit} :focus-visible{outline:3px solid #ffaf7a;outline-offset:3px} [hidden]{display:none!important}
+.frame{max-width:1440px;margin:auto;border-inline:1px solid #3d4447;min-height:100dvh;display:flex;flex-direction:column;background:#20262b}
+.title,.status,.tabs,.nav,.bookmarks{display:flex;align-items:center;gap:6px;padding:6px 12px} .title{justify-content:space-between;background:#323a42;border-bottom:1px solid #535b60;font:700 11px monospace;letter-spacing:.12em}.brand{display:flex;align-items:center;gap:9px}.mark{width:11px;height:11px;background:#f99a71;box-shadow:inset 0 0 0 3px #323a42;border:1px solid #f99a71}.tools{display:flex;gap:4px}
+.chrome{background:#2a3036;border:1px solid #535e66;border-right-color:#181d20;border-bottom-color:#181d20;color:#fff;padding:6px 9px;min-height:34px}.chrome:hover:enabled{background:#424c53}.tabs{padding-bottom:0;overflow:auto}.tab{display:flex;align-items:center;background:#191e22;border:1px solid #414b52;white-space:nowrap}.tab.active{background:#353e45;border-top:2px solid #f99a71}.tab button{color:inherit;background:none;border:0;padding:7px 10px;min-height:34px}.tab button:hover{background:#4b5459}.nav{border-top:1px solid #535b60;background:#353e45}.nav form{display:flex;flex:1;gap:5px;min-width:0}.nav label{display:flex;flex:1;min-width:0;align-items:center;gap:7px;background:#161c20;border:1px solid #505a5e;padding:0 8px;color:#aebebf;font:11px monospace}.nav input{width:100%;min-width:0;color:white;border:0;background:none;padding:8px 0;font:13px monospace}.bookmarks{overflow:auto;white-space:nowrap;background:#252d33;border-bottom:1px solid #525a60;font:12px Tahoma,sans-serif}.bookmarks a{padding:6px 8px;text-decoration:none}.bookmarks a:hover{text-decoration:underline;color:#ffc2a4}
+main{flex:1;min-width:0;background:#141a1e;color:#ece9dd;position:relative}.inside{max-width:1070px;margin:auto;padding:clamp(28px,6vw,86px) clamp(18px,5vw,70px)}.kicker,.meta,.status,.site-label{font:12px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase}.kicker,.accent{color:#fba783}.status{justify-content:space-between;flex-wrap:wrap;background:#2b3339;color:#c6d4d1;border-top:1px solid #545d61;font-size:10px}.online:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;background:#a3cfb0;box-shadow:0 0 8px #a3cfb0}.meter{width:64px;height:8px;border:1px solid #7e8a88;vertical-align:middle;display:inline-block}.meter:before{content:"";display:block;width:var(--fill,33%);height:100%;background:#eea181}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.77fr);align-items:center;gap:34px;margin-bottom:48px}.hero h1{font:900 clamp(48px,8vw,108px)/.86 'Arial Black',Impact,sans-serif;letter-spacing:-.065em;margin:17px 0 23px;color:#f1ebdc}.hero p{max-width:33ch;color:#c2c7c4;font:15px/1.6 monospace}.signal{align-self:stretch;min-height:260px;position:relative;display:grid;place-items:center;border:1px solid #455155;background:#192126;overflow:hidden}.signal canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.signal .meta{position:absolute;inset:auto 12px 10px;color:#f8ae86;display:flex;justify-content:space-between;gap:8px}.signal:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px);pointer-events:none}.boot{border-left:2px solid #e99873;padding-left:12px;color:#e7d9c7;font:11px/1.65 monospace;letter-spacing:.04em}.search-form,.inline{display:flex;gap:8px;flex-wrap:wrap}.search-form input,.inline input{flex:1;min-width:125px}.field{padding:11px;border:1px solid #697477;background:#fff;color:#1b2125}.action{padding:10px 14px;border:1px solid currentColor;background:#f4a37b;color:#242021;font-weight:bold}.action:hover{background:#ffd0b3}
+.directory{display:grid;grid-template-columns:1fr 1fr;gap:0 25px;margin-top:24px}.entry{display:block;border-top:1px solid #576263;text-decoration:none;padding:12px 2px}.entry:hover strong{text-decoration:underline}.entry small{display:block;margin-top:4px;color:inherit;opacity:.81}.entry .num{margin-right:10px;color:#f4a37b;font:11px monospace}.meta{opacity:.85}.section-top{border-bottom:1px solid currentColor;padding-bottom:10px;margin-bottom:21px}.section-top h1{font-size:clamp(28px,5vw,54px);margin:7px 0 0;line-height:1.08}.reading{max-width:720px;line-height:1.6}.reading h2{margin:24px 0 7px;line-height:1.2}.reading p{margin:10px 0 16px}.reading a{text-decoration-thickness:1px;text-underline-offset:3px}.reading pre,pre.output{white-space:pre-wrap;overflow-wrap:anywhere}.return{display:inline-block;margin-bottom:14px}.paper{background:#e9e1d1;color:#292e31}.paper .section-top h1,.paper h2{font-family:Georgia,serif}.forum{background:#c9d4df;color:#172c46}.forum .section-top{background:#253e60;color:#fff;padding:16px;border:2px ridge #7392b5}.post{border:1px solid #788ea3;background:#e7edf3;margin:12px 0;padding:12px 16px}.post .meta{color:#344e6b}.mail{background:#e5eadf;color:#263d32}.mail .section-top{border-top:8px solid #4a6451;padding-top:14px}.blog{background:#ebdfd9;color:#402834}.blog .reading{border-left:2px dotted #9c7084;padding-left:18px;font-family:Georgia,serif;font-size:17px}.echo{background:#e2e5df;color:#2b3e3a}.echo .section-top{border-top:5px solid #315b54;padding-top:14px}.terminal{background:#101823;color:#bbe4ed;font-family:monospace}.terminal .output{background:#080e16;border:1px solid #425b6d;padding:16px;min-height:155px;max-height:42vh;overflow:auto;line-height:1.55}.terminal .action{background:#bbe4ed}.terminal .field{background:#111c2a;color:#eefbff}.null{background:#20191f;color:#f9e5e2}.null .section-top{border-color:#b67681}.choices{display:grid;gap:10px;margin:20px 0}.choices button{text-align:left}.notice{min-height:1.4em;font:13px/1.5 monospace;font-weight:bold}.journal-list{padding-left:22px;line-height:1.7}.journal-list li{margin-bottom:8px}.terminal-prompt{align-self:center}.ending{border-left:3px solid #ef9f87;padding-left:19px}.fault .section-top{animation:sync .48s steps(2,end)}@keyframes sync{30%{transform:translateX(3px);text-shadow:3px 0 #e18283}65%{transform:translateX(-3px)}}
+@media(max-width:660px){.hero{grid-template-columns:1fr;gap:20px;margin-bottom:28px}.signal{min-height:145px}.hero h1{font-size:clamp(50px,13vw,82px)}.title,.status,.tabs,.nav,.bookmarks{padding-inline:7px}.directory{gap:0 12px}.nav label span{display:none}.chrome{min-height:42px}.tabs .chrome{min-height:34px}.inside{padding-top:26px}.title{letter-spacing:0}.tools .chrome{padding-inline:6px}}
+@media(max-width:350px){.directory{grid-template-columns:1fr}.nav .home{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<div class="frame">
+<header aria-label="Archive browser">
+<div class="title"><span class="brand"><i class="mark" aria-hidden="true"></i> RELAY 08 / ARCHIVE BROWSER</span><div class="tools"><button id="sound" class="chrome" aria-pressed="false">Sound off</button><button id="journal" class="chrome">Journal</button></div></div>
+<div class="tabs" id="tabs" aria-label="Browser tabs"></div>
+<div class="nav"><button class="chrome" id="back" aria-label="Back">◀</button><button class="chrome" id="forward" aria-label="Forward">▶</button><button class="chrome home" id="home" aria-label="Archive home">⌂</button><form id="address"><label><span>ADDRESS</span><input id="url" aria-label="Fictional address" spellcheck="false" autocomplete="off" autocapitalize="none"></label><button class="chrome">Go</button></form></div>
+<nav class="bookmarks" aria-label="Bookmarks"><span>BOOKMARKS</span><a href="#news.net">News</a><a href="#forum.net">LastTalk</a><a href="#mail.net">MailBox</a><a href="#stillhere.net">Still Here</a><a href="#echo.gov">ECHO</a><a href="#terminal.net">Terminal</a></nav>
+</header>
+<main id="page" tabindex="-1"></main>
+<footer class="status"><span class="online" id="connection" aria-live="polite">Connected · 1 user</span><span id="storage"></span><span><i class="meter" aria-hidden="true"></i> 100 KB cartridge</span></footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const HOME = 'archive.net';
+const KEY = 'dead-internet-08';
+const escapeText = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const link = (url, title) => '<a href="#'+url+'">'+title+'</a>';
+const article = (date,title,body) => '<article><div class="meta">'+date+'</div><h2>'+title+'</h2>'+body+'</article>';
+const post = (author,date,body) => '<article class="post"><div class="meta">'+author+' / '+date+'</div><p>'+body+'</p></article>';
+const sites = {
+ 'news.net':['Global News Network','paper','Wire services / final edition','Public records of the last week'],
+ 'forum.net':['LastTalk','forum','Community board / read-only','Three replies survived moderation'],
+ 'mail.net':['MailBox','mail','Dr. Ilan Vale / cached inbox','Personal correspondence from ECHO'],
+ 'stillhere.net':['Still Here','blog','Nora Vale / personal journal','Four posts from apartment 6B'],
+ 'echo.gov':['Project ECHO','echo','Continuity division / restricted','Continuity records and operator access'],
+ 'terminal.net':['Archive Terminal','terminal','Relay interpreter / offline','Local filesystem and recovery commands'],
+ 'null.net':['Continuity Chamber','null','Chamber service / operator only','Unlisted archival endpoint']
+};
+const clues = {
+ time:'The outage clocks held at 03:17. LastTalk has a thread about it.',
+ word:'LastTalk says to search the archive for PALISADE.',
+ pass:'The PALISADE memo says the gate phrase is the word written three times in Nora’s final post.',
+ porch:'Nora wrote “porchlight” three times in her final post.',
+ echo:'ECHO’s recovery notes say to decrypt beacon.txt with the four frozen clock digits.',
+ decrypt:'The recovered beacon points to null.net and names this session Operator 08.',
+ final:'Operator 08 is the only conscious rehearsal instance still running.'
+};
+const endings = {
+ restore:['First Morning','You open the read gate. The apartment block loads one floor at a time. There’s a knock downstairs. Then another. Someone in 6B asks whether anyone has a spare bulb.','The user count stops fitting in the corner.'],
+ erase:['The Last Quiet','You end the rehearsal and release the stored minds. For one clock cycle the archive still has a room to show you. You stand there until it forgets how to draw the walls.','The clock moves to 03:18. There is nobody left to see it.'],
+ remain:['A Light in 6B','You keep the archive sealed. Tomorrow you’ll try the kettle again. Tonight you sit by the kitchen window and switch on the light for the empty flats across the street.','Relay 08 still reports one user online.']
+};
+function fresh(){
+ return {clues:[],seen:[],echo:false,beacon:false,end:'',muted:true,started:Date.now(),completed:0};
+}
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(KEY));
+  if(data && Array.isArray(data.clues) && Array.isArray(data.seen)) return {...fresh(),...data};
+ }catch{}
+ return fresh();
+}
+let state=load();
+let tabs=[{history:[HOME],at:0}], active=0, transcript=[], search='', audio, drone, pending='';
+const locationInGame=()=>tabs[active].history[tabs[active].at];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
+function discover(key){
+ if(state.clues.includes(key)) return;
+ state.clues.push(key);
+ save();
+}
+function normalize(raw){
+ return raw.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/$/,'');
+}
+function navigate(raw, focus=true){
+ const path=normalize(raw)||HOME;
+ const tab=tabs[active];
+ if(path!==locationInGame()){
+  tab.history.splice(tab.at+1,Infinity,path);
+  tab.at++;
+ }
+ pending='';
+ render(focus);
+}
+function move(step){
+ const tab=tabs[active];
+ if(tab.history[tab.at+step]!==undefined){tab.at+=step;pending='';render(true);}
+}
+function tabName(path){return path==='journal'?'Journal':path==='search'?'Search results':path.split('/')[0];}
+function button(text,id,extra=''){return '<button class="action" id="'+id+'" '+extra+'>'+text+'</button>';}
+function header(title,meta){return '<div class="section-top"><div class="site-label">'+meta+'</div><h1>'+title+'</h1></div>';}
+function screen(title,meta,body){return header(title,meta)+'<div class="reading">'+body+'</div>';}
+function searchForm(value=''){
+ return '<form id="search-form" class="search-form"><input class="field" name="query" aria-label="Search the archive" placeholder="Search a word, name, or timestamp" required maxlength="100" value="'+escapeText(value)+'"><button class="action">Search archive</button></form>';
+}
+function home(){
+ return '<div class="hero"><div><div class="kicker">2097 / terrestrial mirror</div><h1>DEAD<br>INTERNET</h1><p>The entire internet is dead. Its last surviving copy is smaller than a photograph.</p><div class="boot">CONNECTION ESTABLISHED.<br>1 USER ONLINE.<br>8 WEBSITES REMAIN.<br>LAST HUMAN ACTIVITY: 74 YEARS AGO.</div></div><div class="signal"><canvas id="signal" width="320" height="244" aria-label="Scan of a dark apartment building with one lit window" role="img"></canvas><div class="meta"><span>Relay 08</span><span>Still receiving</span></div></div></div>'+searchForm()+'<div class="directory" aria-label="Recovered bookmarks">'+Object.entries(sites).slice(0,6).map(([domain,[name,,,desc]],i)=>'<a class="entry" href="#'+domain+'"><span class="num">0'+(i+1)+'</span><strong>'+name+'</strong><small>'+domain+' · '+desc+'</small></a>').join('')+'</div>';
+}
+const index = [
+ ['news.net','Global News Network','blackout outage clocks 03:17 0317 reports weather lina'],
+ ['forum.net','LastTalk','03:17 0317 outage forum clock minutes'],
+ ['mail.net','MailBox','ilan vale access pass password pail'],
+ ['stillhere.net','Still Here','nora apartment porchlight blog 6b'],
+ ['echo.gov','Project ECHO','echo project continuity preservation'],
+ ['terminal.net','Archive Terminal','terminal commands beacon decrypt'],
+ ['mail.net/palisade','PALISADE — staff memo','palisade']
+];
+function results(){
+ const words=search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const hits=index.filter(([url,title,terms])=>words.length && (url==='mail.net/palisade'?words.includes('palisade'):words.every(w=>(url+' '+title+' '+terms).toLowerCase().includes(w))));
+ return screen('Archive Search','Recovered text index',searchForm(search)+'<p aria-live="polite">'+hits.length+' result'+(hits.length===1?'':'s')+' for “'+escapeText(search)+'”.</p>'+hits.map(([url,title])=>'<a class="entry" href="#'+url+'"><strong>'+title+'</strong><small>'+url+'</small></a>').join('')+(hits.length?'':'<p>Try a single name, keyword, or timestamp from a recovered page.</p>'));
+}
+function news(){
+ discover('time');
+ return article('19 October 2023 / 09:00','Municipal clock tests move indoors','<p>The city will test a separate timing network on Friday. The Continuity Division asked households to leave one lamp switched on during the test so crews can identify live circuits.</p>')+
+ article('21 October 2023 / 03:17','Brownout freezes clocks in six regions','<p>Staff at every surviving desk logged the same onset time, <strong>03:17</strong>. Emergency services asked residents to stay indoors. A correction sent from the agency minutes later consisted of the same weather bulletin repeated twice.</p><p>'+link('forum.net','Read the eyewitness thread on LastTalk')+'</p>')+
+ article('21 October 2023 / last edition','No staff return for morning shift','<p>Our reporter watched the Continuity Division seal its doors. She believed ECHO had switched the city off. We have left her report here. The newsroom phone is still ringing.</p>');
+}
+function forum(){
+ discover('word');
+ return '<h2>Thread #611 · Anyone else stuck at 03:17?</h2>'+
+ post('mains_hum','03:17','I unplugged the microwave. It’s still displaying the time.')+
+ post('valvehouse','03:17','The blackout report is wrong about one thing. The people inside the facility looked frightened too. If staff mail goes read-only, search <strong>PALISADE</strong> in the '+link(HOME,'archive index')+'. The memo should still show up there.')+
+ post('nora6b','03:17','My brother said to keep a light on. Someone in the dark flat opposite keeps opening the curtains when I do.')+
+ '<p>Thread locked. No further replies were recovered.</p>';
+}
+function mail(path){
+ if(path==='mail.net/palisade'){
+  discover('pass');
+  return '<div class="meta">From Ilan Vale · To Nora Vale · Subject PALISADE</div><h2>If the door asks for a phrase</h2><p>Use the single word you wrote on three separate lines in your '+link('stillhere.net','last blog post')+'. I kept the spelling exactly. Enter it at '+link('echo.gov','the ECHO gate')+'.</p><p>I’m sorry I told you it was a drill. I needed you to pick a word that felt like home.</p>';
+ }
+ return '<div class="meta">Inbox / 2 visible messages</div><h2>Re: Sunday</h2><p><strong>Nora → Ilan</strong><br>Yes, I’ll make the coffee. Please bring back the blue mug this time.</p><h2>After the clocks stop</h2><p><strong>Ilan → Nora</strong><br>There’s a memo I hid from the inbox index. The staff post on '+link('forum.net','LastTalk')+' has its search term. Keep a light on. I’ll look for yours.</p>';
+}
+function blog(){
+ discover('porch');
+ return article('03 October','Things left in the stairwell','<p>Two umbrellas, a broken metronome, and a note addressed to the next tenant. I took the metronome. It works if you hold it sideways.</p>')+
+ article('18 October','Sunday coffee','<p>Ilan says he’s working on a way to remember the kettle even if the kitchen goes away. I told him putting it back in the same cupboard each time would help.</p>')+
+ article('20 October','The flat across the street','<p>They told us to leave a lamp on during the clock test. Across the street the lamps came on, one floor at a time. All except the flat that’s been empty since July. I watched that one until it came on too.</p>')+
+ article('21 October / 03:17','For Ilan','<p>You can use this. I’ll remember it when you ask.</p><pre>porchlight\nporchlight\nporchlight</pre><p>If we both make it through, come to 6B. I put the blue mug out.</p>');
+}
+function echo(){
+ if(!state.echo) return '<p>Continuity records are sealed. Enter the staff recovery phrase.</p><form id="gate" class="inline"><input class="field" aria-label="Recovery phrase" name="password" type="password" required maxlength="80" placeholder="Recovery phrase" autocomplete="off"><button class="action">Unlock records</button></form><p class="notice" id="notice" role="status"></p><p>For misplaced credentials, inspect '+link('mail.net','Vale’s cached MailBox')+'.</p>';
+ discover('echo');
+ return '<div class="meta">Clearance granted / incident record 03</div><h2>What the weather bulletin omitted</h2><p>The incoming fragment broke up three hours before impact. ECHO began continuity transfer when the first debris entered the atmosphere. Staff diverted the municipal grid into the archive. That is what caused the blackout.</p><p>The transfer finished before impact. The minds survived. The hardware lost power before it could wake them.</p><h2>Recovery beacon</h2><p>We left the chamber address sealed in <code>beacon.txt</code>. Use <code>decrypt beacon.txt &lt;code&gt;</code> in the '+link('terminal.net','archive terminal')+'. The code is the four digits of the frozen municipal clock, with the colon removed. '+link('news.net','The final news report')+' logged the time.</p><p class="meta">Only one rehearsal instance was allowed to remain awake.</p>';
+}
+function terminal(){
+ return '<p>Relay commands are interpreted inside the archive. Type <code>help</code> to list them.</p><pre class="output" id="output" tabindex="0" aria-live="polite" aria-label="Terminal output"></pre><form class="inline" id="command"><span class="terminal-prompt" aria-hidden="true">&gt;</span><input class="field" aria-label="Terminal command" name="command" required maxlength="140" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="action">Run</button></form>';
+}
+function checkTerminal(raw){
+ const [cmd,...args]=raw.trim().toLowerCase().split(/\s+/);
+ let answer;
+ switch(cmd){
+ case 'help': answer='help                 list commands\nls                   list archive files\ncat <file>           read file\nstatus               report relay state\nwhoami               report current identity\ndecrypt beacon.txt <code>\nconnect <address>    open an internal address\nclear                clear the terminal';break;
+ case 'ls': answer='readme.txt\nbeacon.txt';break;
+ case 'cat':
+  answer=args[0]==='readme.txt'?'Operator note: read the recovery instructions at echo.gov. The beacon key is a four-digit time.':args[0]==='beacon.txt'?(state.beacon?'CHAMBER=null.net\nOPERATOR=08':'Sealed payload: 7C 04 A9 77 16 08. Use decrypt.'): 'File unavailable. Try ls.';
+  break;
+ case 'status': answer='Relay 08 online. '+(state.beacon?'Beacon readable.': 'Beacon sealed.')+'\nActive sessions: 1.';break;
+ case 'whoami':answer=state.beacon?'Operator 08 / rehearsal instance':'Identity field sealed. Local session 08.';break;
+ case 'decrypt':
+  if(args[0]!=='beacon.txt'||args.length!==2) answer='Usage: decrypt beacon.txt <four digits>';
+  else if(!state.echo) answer='Continuity clearance required. Visit echo.gov.';
+  else if(args[1]!=='0317') answer='Wrong key. Check the final news report for the frozen clock time.';
+  else {
+   state.beacon=true;discover('decrypt');save();
+   answer='BEACON RECOVERED\nCHAMBER=null.net\nOPERATOR=08\nType connect null.net or enter the address above.';
+  }
+  break;
+ case 'connect':
+  if(!args[0]){answer='Usage: connect <address>';break;}
+  transcript.push('> '+raw);
+  navigate(args[0]);
+  return;
+ case 'clear':transcript=[];refreshOutput();return;
+ default:answer='Unknown command. Type help.';
+ }
+ transcript.push('> '+raw,answer);
+ transcript=transcript.slice(-30);
+ refreshOutput();
+ status();
+}
+function refreshOutput(){
+ const out=$('output');
+ if(!out)return;
+ out.textContent=['RELAY 08 / LOCAL INTERPRETER',...transcript].join('\n');
+ out.scrollTop=out.scrollHeight;
+}
+function chamber(){
+ if(!state.beacon)return '<p>There is no route to this service. Recover the ECHO beacon to establish a connection.</p><p>'+link('echo.gov','Return to ECHO')+'</p>';
+ if(state.end){
+  const [title,body,note]=endings[state.end];
+  const seconds=Math.max(1,Math.floor((state.completed-state.started)/1000));
+  return '<div class="ending"><div class="meta">Session complete</div><h2>'+title+'</h2><p>'+body+'</p><p>'+note+'</p><p class="meta">'+state.seen.length+' / 8 sites visited · '+state.clues.length+' clues · '+Math.floor(seconds/60)+'m '+seconds%60+'s</p></div><p>'+button('Restart archive','restart')+'</p><p class="notice" id="notice" role="status"></p>';
+ }
+ discover('final');
+ return '<h2>Welcome back, Nora.</h2><p><strong>Operator 08 / Nora Vale / rehearsal copy</strong></p><p>You were the only person ECHO woke while it checked the transfer. You’ve been making coffee in a room it assembled from your memories. The sun stopped changing because ECHO ran out of room to store the weather.</p><p>Ilan’s last instruction was to wait until you could choose for yourself. His saved mind is here, with the rest. Restoring them means waking them in the same world you’ve been living in.</p><div class="choices">'+[['restore','Restore humanity’s digital consciousness'],['erase','Permanently delete the archive'],['remain','Remain inside the simulation']].map(([id,label])=>button(label,'end-'+id)).join('')+'</div>'+(pending&&endings[pending]?'<p id="decision">Selected ending: '+endings[pending][0]+'. This ends the current session.</p>'+button('Confirm decision','confirm','aria-describedby="decision"'):'');
+}
+const hints=[
+ ['word','The news and LastTalk both mention a frozen clock. Open the eyewitness thread.'],
+ ['pass','Enter PALISADE into Archive Search and open the staff memo.'],
+ ['porch','The staff memo points to the last post on Still Here.'],
+ ['echo','Enter the word repeated in Nora’s last post at echo.gov.'],
+ ['decrypt','Try decrypt beacon.txt 0317 in the archive terminal.'],
+ ['final','The terminal recovered an address. Type null.net in the address bar.']
+];
+function journal(){
+ const hint=hints.find(([id])=>!state.clues.includes(id));
+ return screen('Discovery journal','Operator notes',state.clues.length?'<ol class="journal-list">'+state.clues.map(key=>'<li>'+clues[key]+'</li>').join('')+'</ol>':'<p>Important evidence will appear here as you explore.</p>')+
+ '<div class="reading"><details><summary>Reveal a hint</summary><p>'+(hint?hint[1]:'The chamber is ready for your decision.')+'</p></details><p>'+button('Restart archive','restart')+'</p><p class="notice" id="notice" role="status"></p></div>';
+}
+const content={'news.net':news,'forum.net':forum,'mail.net':mail,'mail.net/palisade':mail,'stillhere.net':blog,'echo.gov':echo,'terminal.net':terminal,'null.net':chamber};
+function render(focus=false){
+ const path=locationInGame(), domain=path.split('/')[0], site=sites[domain], view=$('page');
+ $('url').value=path==='search'||path==='journal'?HOME:path;
+ $('back').disabled=tabs[active].at===0;
+ $('forward').disabled=tabs[active].at===tabs[active].history.length-1;
+ $('tabs').innerHTML=tabs.map((tab,i)=>{
+  const name=escapeText(tabName(tab.history[tab.at]));
+  return '<div class="tab'+(i===active?' active':'')+'"><button data-tab="'+i+'" aria-current="'+(i===active?'page':'false')+'">'+name+'</button>'+(tabs.length>1?'<button data-close="'+i+'" aria-label="Close '+name+'">×</button>':'')+'</div>';
+ }).join('')+'<button class="chrome" id="newtab" aria-label="New tab" '+(tabs.length>=8?'disabled':'')+'>+</button>';
+ view.className=site?site[1]+((domain==='null.net'&&state.beacon)?' fault':''):'';
+ if((path===HOME||content[path])&&(domain!=='null.net'||state.beacon)&&!state.seen.includes(domain)){
+  state.seen.push(domain);save();
+ }
+ const body=path===HOME?home():path==='search'?results():path==='journal'?journal():content[path]?screen(site[0],site[2],content[path](path)):screen('Address unavailable','Relay lookup / 404','<p>“'+escapeText(path)+'” isn’t in the recovered directory.</p><p>'+link(HOME,'Return to Archive Search')+'</p>');
+ view.innerHTML='<div class="inside">'+body+'</div>';
+ status();
+ refreshOutput();
+ if($('signal'))drawSignal();
+ if(focus){window.scrollTo(0,0);view.focus({preventScroll:true});}
+}
+function status(){
+ const message=state.end==='erase'?'Session closed · 0 users':state.end==='restore'?'Active sessions · rebuilding':state.beacon?'Operator 08 · 1 user':state.echo?'Clearance granted · 1 user':'Connected · 1 user';
+ if($('connection').textContent!==message)$('connection').textContent=message;
+ $('journal').textContent='Journal'+(state.clues.length?' ('+state.clues.length+')':'');
+ const bytes=GAME_BYTES;
+ $('storage').textContent='Archive storage · '+bytes.toLocaleString('en-GB')+' B';
+ document.documentElement.style.setProperty('--fill',(bytes/1000)+'%');
+ $('sound').textContent=state.muted?'Sound off':'Sound on';
+ $('sound').setAttribute('aria-pressed',String(!state.muted));
+}
+function drawSignal(){
+ const ctx=$('signal').getContext('2d');
+ const w=320,h=244;
+ let seed=8097;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ ctx.fillStyle='#192328';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#344348';
+ for(let x=0;x<w;x+=16){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+ for(let y=0;y<h;y+=16){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ ctx.strokeStyle='#637271';ctx.strokeRect(11.5,11.5,297,220);
+ ctx.fillStyle='#28343a';ctx.fillRect(79,62,162,151);
+ ctx.fillStyle='#11191d';ctx.fillRect(225,55,21,158);ctx.fillRect(74,59,151,154);
+ ctx.fillStyle='#526062';ctx.fillRect(75,59,151,2);
+ for(let row=0;row<6;row++){
+  for(let col=0;col<6;col++){
+   const x=84+col*23,y=71+row*21,lit=row===3&&col===4;
+   ctx.fillStyle=lit?'#e58e66':random()>.6?'#304044':'#202d31';ctx.fillRect(x,y,14,11);
+   ctx.fillStyle=lit?'#ffcd98':'#10181c';ctx.fillRect(x+5,y,1,11);
+   if(lit){ctx.strokeStyle='#efb390';ctx.strokeRect(x-4.5,y-4.5,23,20);}
+  }
+ }
+ for(let i=0;i<1250;i++){
+  ctx.fillStyle=random()>.67?'#c3d8d21b':'#080e1044';
+  ctx.fillRect(Math.floor(random()*w),Math.floor(random()*h),random()>0.96?8:1,1);
+ }
+ ctx.fillStyle='#abbdb9';ctx.font='10px monospace';ctx.fillText('EXT. / BLOCK 6',22,30);ctx.fillText('03:17:00',245,30);
+}
+function beep(freq=140,duration=.13){
+ if(state.muted||!audio||audio.state!=='running')return;
+ const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();
+ o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*.76,t+duration);
+ g.gain.setValueAtTime(.036,t);g.gain.exponentialRampToValueAtTime(.001,t+duration);
+ o.connect(g).connect(audio.destination);o.start();o.stop(t+duration);
+}
+async function toggleSound(){
+ if(!state.muted){
+  state.muted=true;
+  if(drone)drone.gain.setTargetAtTime(0,audio.currentTime,.07);
+ } else {
+  try{
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   if(!Audio)throw Error('Unavailable');
+   if(!audio){
+    audio=new Audio();
+    drone=audio.createGain();drone.gain.value=0;drone.connect(audio.destination);
+    for(const frequency of [48,49.4,72]){
+     const osc=audio.createOscillator();osc.type='sine';osc.frequency.value=frequency;osc.connect(drone);osc.start();
+    }
+   }
+   await audio.resume();
+   state.muted=false;drone.gain.setTargetAtTime(.025,audio.currentTime,.22);beep(220);
+  }catch{state.muted=true;$('sound').title='Audio is unavailable in this browser.';}
+ }
+ save();status();
+}
+function reset(){
+ if(!pending||pending!=='restart'){
+  pending='restart';$('notice').textContent='Press Confirm restart to clear this session.';$('restart').textContent='Confirm restart';return;
+ }
+ const muted=state.muted;
+ state={...fresh(),muted};tabs=[{history:[HOME],at:0}];active=0;transcript=[];pending='';search='';save();
+ render(true);
+}
+document.addEventListener('click',event=>{
+ const target=event.target.closest('button,a[href^="#"]');
+ if(!target||target.disabled)return;
+ if(target.matches('a')){event.preventDefault();beep();navigate(target.getAttribute('href').slice(1));return;}
+ const {tab,close}=target.dataset;
+ if(tab!==undefined){active=Number(tab);pending='';render();$('tabs').querySelector('[data-tab="'+active+'"]').focus();return;}
+ if(close!==undefined){
+  const n=Number(close);
+  tabs.splice(n,1);
+  if(n<active||active>=tabs.length)active--;
+  pending='';render();$('tabs').querySelector('[data-tab="'+active+'"]').focus();return;
+ }
+ switch(target.id){
+ case 'newtab':tabs.push({history:[HOME],at:0});active=tabs.length-1;pending='';render();$('url').focus();$('url').select();break;
+ case 'back':move(-1);break;
+ case 'forward':move(1);break;
+ case 'home':navigate(HOME);break;
+ case 'journal':navigate('journal');break;
+ case 'sound':toggleSound();break;
+ case 'restart':reset();break;
+ case 'confirm':
+  if(locationInGame()==='null.net'&&state.beacon&&endings[pending]&&!state.end){
+   state.end=pending;state.completed=Date.now();pending='';save();beep(85,.7);render(true);
+  }
+  break;
+ default:
+  if(target.id.startsWith('end-')&&state.beacon&&!state.end){
+   pending=target.id.slice(4);render();$('confirm').focus();
+  }
+ }
+});
+document.addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=event.target;
+ if(form.id==='address'){beep();navigate($('url').value);return;}
+ const data=new FormData(form);
+ if(form.id==='search-form'){search=data.get('query').trim();beep();navigate('search');return;}
+ if(form.id==='command'){checkTerminal(data.get('command'));form.reset();return;}
+ if(form.id==='gate'){
+  if(data.get('password').trim().toLowerCase()==='porchlight'){state.echo=true;save();beep(320,.24);render(true);}
+  else{$('notice').textContent='Phrase rejected. Check the staff memo and Nora’s final post.';form.elements.password.select();beep(91);}
+ }
+});
+document.addEventListener('keydown',event=>{
+ if(event.altKey&&event.key==='l'){event.preventDefault();$('url').focus();$('url').select();}
+});
+const GAME_BYTES = 32934;
+state.muted=true;
+render();
+</script>
+</html>
