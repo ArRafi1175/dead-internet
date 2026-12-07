@@ -16,6 +16,7 @@ main{flex:1;min-width:0;background:#141a1e;color:#ece9dd;position:relative}.insi
 @media(max-width:660px){.hero{grid-template-columns:1fr;gap:20px;margin-bottom:28px}.signal{min-height:145px}.hero h1{font-size:clamp(50px,13vw,82px)}.title,.status,.tabs,.nav,.bookmarks{padding-inline:7px}.directory{gap:0 12px}.nav label span{display:none}.chrome{min-height:42px}.tabs .chrome{min-height:34px}.inside{padding-top:26px}.title{letter-spacing:0}.tools .chrome{padding-inline:6px}}
 @media(max-width:350px){.directory{grid-template-columns:1fr}.nav .home{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+.operator-note{border-top:1px solid #576263;padding:14px 0 18px;font:14px/1.55 monospace;color:#d5dcd6}.operator-note h2{margin:0 0 5px;color:#fba783;font:700 12px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase}.operator-note p{margin:0;max-width:74ch}.operator-note p+p{margin-top:5px}.operator-note a{color:#ffc2a4;text-underline-offset:3px}
 </style>
 <div class="frame">
 <header aria-label="Archive browser">
@@ -103,7 +104,7 @@ function searchForm(value=''){
  return '<form id="search-form" class="search-form"><input class="field" name="query" aria-label="Search the archive" placeholder="Search a word, name, or timestamp" required maxlength="100" value="'+escapeText(value)+'"><button class="action">Search archive</button></form>';
 }
 function home(){
- return '<div class="hero"><div><div class="kicker">2097 / terrestrial mirror</div><h1>DEAD<br>INTERNET</h1><p>The entire internet is dead. Its last surviving copy is smaller than a photograph.</p><div class="boot">CONNECTION ESTABLISHED.<br>1 USER ONLINE.<br>8 WEBSITES REMAIN.<br>LAST HUMAN ACTIVITY: 74 YEARS AGO.</div></div><div class="signal"><canvas id="signal" width="320" height="244" aria-label="Scan of a dark apartment building with one lit window" role="img"></canvas><div class="meta"><span>Relay 08</span><span>Still receiving</span></div></div></div>'+searchForm()+'<div class="directory" aria-label="Recovered bookmarks">'+Object.entries(sites).slice(0,6).map(([domain,[name,,,desc]],i)=>'<a class="entry" href="#'+domain+'"><span class="num">0'+(i+1)+'</span><strong>'+name+'</strong><small>'+domain+' · '+desc+'</small></a>').join('')+'</div>';
+ return '<div class="hero"><div><div class="kicker">2097 / terrestrial mirror</div><h1>DEAD<br>INTERNET</h1><p>The entire internet is dead. Its last surviving copy is smaller than a photograph.</p><div class="boot">CONNECTION ESTABLISHED.<br>1 USER ONLINE.<br>8 WEBSITES REMAIN.<br>LAST HUMAN ACTIVITY: 74 YEARS AGO.</div></div><div class="signal"><canvas id="signal" width="320" height="244" aria-label="Scan of a dark apartment building with one lit window" role="img"></canvas><div class="meta"><span>Relay 08</span><span>Still receiving</span></div></div></div><section class="operator-note" aria-labelledby="operator-note-title"><h2 id="operator-note-title">Operator note</h2><p>Find out what happened to humanity and decide what happens to the archive.</p><p>Start with the <a href="#news.net">final news report</a>. Compare it with <a href="#forum.net">LastTalk</a>, then search the archive for anything that stands out.</p></section>'+searchForm()+'<div class="directory" aria-label="Recovered bookmarks">'+Object.entries(sites).slice(0,6).map(([domain,[name,,,desc]],i)=>'<a class="entry" href="#'+domain+'"><span class="num">0'+(i+1)+'</span><strong>'+name+'</strong><small>'+domain+' · '+desc+'</small></a>').join('')+'</div>';
 }
 const index = [
  ['news.net','Global News Network','blackout outage clocks 03:17 0317 reports weather lina'],
@@ -357,7 +358,7 @@ document.addEventListener('submit',event=>{
 document.addEventListener('keydown',event=>{
  if(event.altKey&&event.key==='l'){event.preventDefault();$('url').focus();$('url').select();}
 });
-const GAME_BYTES = 32934;
+const GAME_BYTES = 33667;
 state.muted=true;
 render();
 </script>
